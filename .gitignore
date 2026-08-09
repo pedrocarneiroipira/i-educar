@@ -73,3 +73,8 @@ ieducar/tests/log
 programmatic-types.graphql
 schema-directives.graphql
 _lighthouse_ide_helper.php
+
+
+# Files the autditoria
+auditoria-seguranca-ieducar.html
+auditoria-seguranca-ieducar.pdf
