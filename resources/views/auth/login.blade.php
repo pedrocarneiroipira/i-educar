@@ -12,8 +12,10 @@
         <input type="text" name="login" id="login" value="{{ old('login') }}">
 
         <label for="password">Senha:</label>
-        <input type="password" name="password" id="password">
-        <i class="fa fa-eye-slash" id="eye" onclick="showPassword()" onkeyup="showPassword()" aria-hidden="true"></i>
+        <div class="lp-pw-wrap">
+            <input type="password" name="password" id="password">
+            <i class="fa fa-eye-slash" id="eye" onclick="showPassword()" onkeyup="showPassword()" aria-hidden="true"></i>
+        </div>
 
         <button id="form-login-submit" type="submit" class="submit">Entrar</button>
 
