@@ -146,7 +146,7 @@ class ExportController extends Controller
             $data['filters'][] = [
                 'column' => $table . '.status',
                 'operator' => '=',
-                'value' => $status,
+                'value' => (int) $status,
             ];
         }
 
@@ -158,17 +158,18 @@ class ExportController extends Controller
             ];
         }
         if ($request->input('ref_cod_escola')) {
+            $schoolId = (int) $request->input('ref_cod_escola');
             if ($request->get('status') == 2) {
                 $data['filters'][] = [
                     'column' => $table . '.school_filter_id',
                     'operator' => '@>',
-                    'value' => $request->input('ref_cod_escola'),
+                    'value' => $schoolId,
                 ];
             } else {
                 $data['filters'][] = [
                     'column' => $table . '.school_id',
                     'operator' => 'in',
-                    'value' => [$request->input('ref_cod_escola')],
+                    'value' => [$schoolId],
                 ];
             }
         } elseif ($request->user()->isSchooling()) {
@@ -210,7 +211,7 @@ class ExportController extends Controller
             $data['filters'][] = [
                 'column' => 'exporter_teacher.school_id',
                 'operator' => 'in',
-                'value' => [$request->input('ref_cod_escola')],
+                'value' => [(int) $request->input('ref_cod_escola')],
             ];
         } elseif ($request->user()->isSchooling()) {
             $data['filters'][] = [
@@ -243,7 +244,7 @@ class ExportController extends Controller
             $data['filters'][] = [
                 'column' => 'exporter_employee.school_id',
                 'operator' => '@>',
-                'value' => $request->input('ref_cod_escola'),
+                'value' => (int) $request->input('ref_cod_escola'),
             ];
         } elseif ($request->user()->isSchooling()) {
             $data['filters'][] = [
@@ -276,7 +277,7 @@ class ExportController extends Controller
             $data['filters'][] = [
                 'column' => 'exporter_stages.school_id',
                 'operator' => 'in',
-                'value' => [$request->input('ref_cod_escola')],
+                'value' => [(int) $request->input('ref_cod_escola')],
             ];
         } elseif ($request->user()->isSchooling()) {
             $data['filters'][] = [

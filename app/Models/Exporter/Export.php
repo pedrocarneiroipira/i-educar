@@ -127,26 +127,36 @@ class Export extends Model
             $operator = $filter['operator'];
             $value = $filter['value'];
 
+            // Colunas vêm do servidor; rejeita qualquer formato inesperado.
+            if (!is_string($column) || !preg_match('/^[A-Za-z0-9_.]+$/', $column)) {
+                continue;
+            }
+
             switch ($operator) {
                 case '=':
-                    $query->whereRaw("{$column} {$operator} {$value}");
+                    $query->whereRaw("{$column} = ?", [$value]);
 
                     break;
 
                 case 'in':
-                    $value = implode(', ', $value);
-                    $query->whereRaw("{$column} {$operator} ({$value})");
+                    $values = array_values((array) $value);
+                    if ($values === []) {
+                        break;
+                    }
+
+                    $placeholders = implode(', ', array_fill(0, count($values), '?'));
+                    $query->whereRaw("{$column} in ({$placeholders})", $values);
 
                     break;
                 case '@>':
                     if (is_array($value)) {
                         $query->where(function ($q) use ($column, $value) {
                             foreach ($value as $v) {
-                                $q->orWhereRaw("{$column} @> ('{{$v}}')");
+                                $q->orWhereRaw("{$column} @> ?", ['{' . $v . '}']);
                             }
                         });
                     } else {
-                        $query->whereRaw("{$column} @> ('{{$value}}')");
+                        $query->whereRaw("{$column} @> ?", ['{' . $value . '}']);
                     }
 
                     break;
